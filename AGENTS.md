@@ -71,3 +71,9 @@ Lint, format, TypeScript, and test settings extend the `@lasvegasfortransit/*` p
 Preserve unrelated work and avoid destructive reset commands. Remote actions require explicit user
 authorization. Commits require explicit approval and use the repository-local email
 `willie@lasvegasfortransit.org`.
+
+## Shared resource policy
+
+Follow the shared [resource policy](.lvbt/agent-resource-policy.md) before running work.
+
+This shared policy supplements the project-specific instructions in this file.
