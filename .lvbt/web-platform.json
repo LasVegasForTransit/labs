@@ -1,9 +1,9 @@
 {
   "formatVersion": 1,
   "preset": "lvbt-web",
-  "release": "v0.7.9",
-  "commit": "5ebebb6dd19040acae98054e39ff794ae3fc8660",
-  "contentHash": "d2fa90baa7effc16137c1dada07bdd788ad53bfe489c1d44e0a865269466356d",
+  "release": "v0.9.1",
+  "commit": "a21424c16d786c269f603a72069014ec23d528b2",
+  "contentHash": "93ee0dd484cba4ba716b6bc6a593ba100a8dc8e2fe58459ede1eff7c5615ee1f",
   "executables": [
     "examples/with-astro/.githooks/commit-msg",
     "examples/with-astro/.githooks/pre-commit",
