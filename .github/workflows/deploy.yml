@@ -1,4 +1,4 @@
-# Main builds protected staging only. Production promotion requires a separate manual dispatch.
+# Each merge to main builds protected staging, then promotes the exact staging release that passed.
 name: Stage Labs release
 
 on:
@@ -97,3 +97,27 @@ jobs:
       browser-script: test:release
       browser-project: desktop
     secrets: inherit
+  # Runs started with the workflow token raise no completion events for other workflows, so each
+  # profile that passed staging dispatches its own retained promotion.
+  promote:
+    needs: [policy, preview]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.policy.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch Promote Labs release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          APP: ${{ matrix.app }}
+          RUN_ID: ${{ github.run_id }}
+        run: >-
+          gh workflow run promote.yml --ref main --repo "$REPO" -f app="$APP" -f run_id="$RUN_ID" -f
+          request_id="merge-$RUN_ID"

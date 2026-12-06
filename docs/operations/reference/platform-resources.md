@@ -42,7 +42,8 @@ preflight and maintainer bootstrap. `pnpm provision` delegates to read-only pref
 checks. `.lvbt/labs-health.config.ts` declares the independently owned TransitMapper probe. Its
 routes and deployments remain under its source repository's control.
 
-Main pushes retain and verify staging artifacts. Production requires explicit promotion of the same
-verified artifact. Draft apps permit manual preview only, and retired, graduated and migrated
-projects keep their separate publication ownership. See [Stage and promote](../how-to/promote.md)
-and [Set up infrastructure](../how-to/provision.md) for requirements and unverified provider gates.
+Main pushes retain and verify staging artifacts, then each profile that passed staging dispatches
+promotion of the same verified artifact. Draft apps permit manual preview only, and retired,
+graduated and migrated projects keep their separate publication ownership. See
+[Stage and promote](../how-to/promote.md) and [Set up infrastructure](../how-to/provision.md) for
+requirements and unverified provider gates.

@@ -2,9 +2,10 @@
 
 A push to `main` runs **Stage Labs release**. It builds and validates eligible Labs-owned active or
 deprecated profiles, retains their compiled Worker and static assets, signs the exact saved release
-envelope, and verifies protected staging before activation. It does not publish production. Home is
-the automatic profile; Transit Funding remains draft and unlisted, and only an explicit manual
-staging dispatch may preview it.
+envelope, and verifies protected staging before activation. Each profile that passes staging then
+dispatches **Promote Labs release** with that exact run, so a merge reaches production without a
+manual step. Home is the automatic profile; Transit Funding remains draft and unlisted, and only an
+explicit manual staging dispatch may preview it.
 
 Run the **Stage Labs release** workflow manually on `main` to select a declared profile. The
 existing `production` environment supplies the public analytics build variable; the existing
@@ -13,11 +14,11 @@ repository checks include browser, migration-export and isolated archive accepta
 and promotion require the immutable proof from the pinned shared attestation workflow. Candidate
 browser checks use the uploaded origin, with no local-server fallback or rebuild.
 
-For a published Labs-owned profile, run **Promote Labs release** on `main`. Select the app and
-optionally provide its staging run ID. The shared source resolver verifies the workflow, branch,
-source commit and retained artifact. Product policy checks both the retained source's lifecycle and
-current deployment ownership before publication. The exact saved artifact is uploaded and verified
-again; no production rebuild occurs.
+To promote by hand, for recovery or a specific release, run **Promote Labs release** on `main`.
+Select the app and optionally provide its staging run ID. The shared source resolver verifies the
+workflow, branch, source commit and retained artifact. Product policy checks both the retained
+source's lifecycle and current deployment ownership before publication. The exact saved artifact is
+uploaded and verified again; no production rebuild occurs.
 
 Draft profiles carry `previewOnly: true`, which blocks shared production operations before provider
 calls. Publishing a draft requires the product's normal reviewed lifecycle change, public route
