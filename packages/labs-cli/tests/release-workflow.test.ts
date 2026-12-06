@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from 'vitest';
-test('main stages through the shared workflow and production requires explicit retained promotion', async () => {
+test('main stages through the shared workflow and promotes the retained release that passed', async () => {
   const workflow = await readFile(
     path.resolve(import.meta.dirname, '../../../.github/workflows/deploy.yml'),
     'utf8',
@@ -12,6 +12,10 @@ test('main stages through the shared workflow and production requires explicit r
   );
   expect(workflow).toContain('target: preview');
   expect(workflow).not.toContain('target: production');
+  // Promotion stays a separate dispatched run that verifies the exact staging release.
+  expect(workflow).toMatch(/promote:\n {4}needs: \[policy, preview\]/);
+  expect(workflow).toContain("if: github.event_name == 'push' && github.ref == 'refs/heads/main'");
+  expect(workflow).toMatch(/gh workflow run promote\.yml --ref main[\s\S]*?run_id="\$RUN_ID"/);
   const promotion = await readFile(
     path.resolve(import.meta.dirname, '../../../.github/workflows/promote.yml'),
     'utf8',
