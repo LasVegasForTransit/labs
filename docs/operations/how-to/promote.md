@@ -2,14 +2,15 @@
 
 A push to `main` runs **Stage Labs release**. It builds and validates eligible Labs-owned active or
 deprecated profiles, retains their compiled Worker and static assets, signs the exact saved release
-envelope, and verifies protected staging before activation. Each profile that passes staging then
-dispatches **Promote Labs release** with that exact run, so a merge reaches production without a
-manual step. Home is the automatic profile; Transit Funding remains draft and unlisted, and only an
-explicit manual staging dispatch may preview it.
+envelope, and verifies staging before activation. Each profile that passes staging then dispatches
+**Promote Labs release** with that exact run, so a merge reaches production without a manual step.
+Home is the automatic profile; Transit Funding remains draft and unlisted, and only an explicit
+manual staging dispatch may preview it.
 
 Run the **Stage Labs release** workflow manually on `main` to select a declared profile. The
 existing `production` environment supplies the public analytics build variable; the existing
-`preview` environment supplies its independent deployment token and Access credentials. Full
+`preview` environment supplies its independent deployment token. Staging is public and unindexed
+(`previewProtection: "public"`), so it needs no Cloudflare Access application or credentials. Full
 repository checks include browser, migration-export and isolated archive acceptance. Both staging
 and promotion require the immutable proof from the pinned shared attestation workflow. Candidate
 browser checks use the uploaded origin, with no local-server fallback or rebuild.
@@ -26,10 +27,10 @@ declaration and removal of this flag together. An old draft preview cannot be pr
 because a newer commit changes its status. Retired apps continue through verified archive
 publication, and graduated or handed-off apps retain separate ownership.
 
-A maintainer must first finish the staging resource and Access requirements listed in
-[Set up Labs infrastructure](provision.md). This migration has not verified actual provider staging
-or production promotion. `pnpm release:dry-run` builds no resources: after `pnpm build`, it packages
-every declared profile locally and verifies saved bytes and release identity.
+Staging resources are listed in [Set up Labs infrastructure](provision.md). This migration has not
+verified actual provider staging or production promotion. `pnpm release:dry-run` builds no
+resources: after `pnpm build`, it packages every declared profile locally and verifies saved bytes
+and release identity.
 
 Rollback and deployment planning delegate publication to the same retained release engine. They
 preserve lifecycle, route ownership and incident journals without rebuilding or directly activating

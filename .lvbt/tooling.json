@@ -110,6 +110,7 @@
       }
     },
     "publicationMode": "named-staging",
+    "previewProtection": "public",
     "attestation": {
       "signerWorkflow": "LasVegasForTransit/repository-tooling/.github/workflows/release-attest.yml",
       "signerCommit": "3567f0cb1345e8756eb5d84e0a3ea7b62695125a"
